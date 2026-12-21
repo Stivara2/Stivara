@@ -6,18 +6,20 @@ Sve slike idu u folder `poklon-kartica/slike/`, pod tačno ovim imenima. Dok sli
 
 | # | Ime fajla | Gde je na stranici | Veličina (px) | Šta da bude na slici |
 |---|-----------|--------------------|---------------|----------------------|
-| 01 | `01-hero-poklon-kartica.webp` | Vrh stranice, desno od naslova | 1600 × 1200 (4:3) | Kartica u ruci, poklon kesa ili kartica uz patike. Najvažnija slika. |
-| 02 | `02-kartica-prednja.png` | Sekcija „Bez fiksnih iznosa“, levo | 1200 × 757 (kao bankovna kartica) | Prednja strana kartice, ravno, bez pozadine (PNG sa providnom pozadinom). U donji desni ugao stranica sama upisuje iznos, pa tu ostavite prazno. |
-| 03 | `03-korak-kupovina.webp` | „Kako funkcioniše“, korak 1 | 400 × 400 | Ikonica ili mala ilustracija: kasa, kupovina. Prikazuje se kao krug. |
-| 04 | `04-korak-poklon.webp` | „Kako funkcioniše“, korak 2 | 400 × 400 | Poklon, uručivanje. Krug. |
-| 05 | `05-korak-kupovina-radnja.webp` | „Kako funkcioniše“, korak 3 | 400 × 400 | Patike, kesa, radnja. Krug. |
-| 06 | `06-firme.mp4` + `06-firme.webm` + `06-firme-poster.webp` | Sekcija „Za firme“, desno | 1500 × 1200 (5:4) | Animacija ili kratak snimak: tim u kancelariji, kutija sa karticama u kovertama. Poster je prvi kadar kao slika. |
+| 01 | `01-hero.webp` | Vrh stranice, desno od naslova „Poklon koji uvek pogodi broj“ | 1200 × 1200 (kvadrat) | Kao kod djaksport.me: patike, poklon kutija, kapa i lepeza kartica. Najvažnija slika. Može biti i animacija (vidi dole). |
+| 02 | `02-kartica.webp` | „Jedna kartica. Hiljade izbora.“, u sva tri polja (ista slika) | 900 × 567 | Prednja strana kartice, **bez upisanog iznosa**. Stranica sama ispisuje „npr. 3.000 RSD“ u donji desni ugao. |
+| 03 | `03-firme-kartice.png` | Tamni blok „Poklon za ceo tim“, desno | 1000 × 1000, **providna pozadina** | Lepeza ili gomila od 6 do 8 kartica, kao na crnogorskoj stranici. |
+| 04 | `04-osoba-trkacica.webp` | „Za svakoga na vašem spisku“, prva kartica | 900 × 1200 (uspravno) | Devojka trči zimi. |
+| 05 | `05-osoba-mali-fudbaler.webp` | isto, druga kartica | 900 × 1200 | Dete otvara poklon (kopačke), porodica, Nova godina. |
+| 06 | `06-osoba-tata.webp` | isto, treća kartica | 900 × 1200 | Stariji muškarac u jakni, planina. |
 
-Ako za 06 nemate video, stavite samo `06-firme-poster.webp`: prikazaće se kao obična slika.
+Kartica u sekciji „Ni 3.000, ni 5.000… Tačno koliko želite“ je napravljena u kodu (crno-crveni prelaz) i ne treba joj slika. Iznos se na njoj menja dok kupac kuca.
+
+Kod fotografija 04–06 donja trećina ide ispod teksta, pa važni delovi (lice, patike) treba da budu u gornje dve trećine.
 
 ## Animacije: koji format
 
-Nisam mogao da otvorim djaksport.me iz ovog okruženja (mreža ga blokira), pa nisam proverio koji tačno format oni koriste. Preporuka važi u svakom slučaju:
+Djaksport.me blokira automatsko čitanje (Cloudflare), pa nisam mogao da proverim koji tačno format oni koriste. Preporuka važi u svakom slučaju:
 
 - **Ne koristite pravi .gif.** GIF je 5 do 10 puta veći od videa iste dužine, ima samo 256 boja i usporava stranicu na telefonu.
 - **Koristite MP4 (H.264) + WebM**, bez zvuka, 3 do 8 sekundi, u petlji. U HTML-u je već spremno: `<video autoplay muted loop playsinline>`, ponaša se tačno kao gif.
@@ -31,7 +33,16 @@ Nisam mogao da otvorim djaksport.me iz ovog okruženja (mreža ga blokira), pa n
   ffmpeg -i animacija.gif -movflags faststart -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" 06-firme.mp4
   ```
 
-Ako želite da animacija bude i na vrhu stranice (slika 01), zamenite `<img>` u hero delu istim `<video>` blokom kao kod slike 06.
+Ako je slika 01 ili 03 animacija, u `index.html` zamenite `<img …>` za tu sliku ovim (ime prilagodite):
+
+```html
+<video autoplay muted loop playsinline poster="slike/01-hero.webp" width="1200" height="1200">
+  <source src="slike/01-hero.webm" type="video/webm">
+  <source src="slike/01-hero.mp4" type="video/mp4">
+</video>
+```
+
+Za 03 (kartice bez pozadine) video ne može biti providan u svim pregledačima. Tu je bolje animirani WebP sa providnom pozadinom, ili video sa istom tamnom pozadinom kao blok (#111).
 
 ## Pre objave proverite (izmislio sam radi primera)
 
@@ -41,8 +52,9 @@ Ovo su tvrdnje koje sam upisao da stranica izgleda završeno. Potvrdite ih ili i
 - **Forma za firme** sada samo proverava polja i prikaže „Hvala“. Ne šalje se nigde dok je ne povežete sa e-mailom, CRM-om ili backendom.
 - „Posebni uslovi / popusti za veće porudžbine“
 - „Predračun i faktura na firmu, plaćanje virmanski“
-- „Dostava na adresu firme, i u druge gradove“, „poklon koverte“
-- „Ponuda obično u roku od jednog radnog dana“
+- „Kartice na adresu firme ili preuzimanje u radnji“, „kartica se dobija odmah na kasi“
+- „Ponuda najkasnije narednog radnog dana“, „radnim danima 08–16h“
+- Rok važenja „12 meseci“ u brojkama na vrhu stranice
 - Česta pitanja: rok važenja (stoji `[UPISATI ROK]`), deljenje iznosa na više kupovina, provera stanja, zamena za gotovinu, izgubljena kartica.
 
 ## Spisak radnji
