@@ -118,10 +118,12 @@ p{margin:0 0 1em}
 .napomena{font-size:.82rem;color:var(--siva);margin-top:14px}
 
 /* ===== ZA FIRME ===== */
-.firme-omot{background:var(--bez);padding:96px 0}
-.firme{background:linear-gradient(125deg,var(--crna) 0%,#161616 55%,#3d060b 100%);color:#fff;padding:64px 56px;position:relative;overflow:hidden}
+.firme{background:linear-gradient(125deg,var(--crna) 0%,#161616 55%,#3d060b 100%);color:#fff;position:relative;overflow:hidden}
 .firme::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 70px,rgba(255,255,255,.025) 70px 140px);pointer-events:none}
 .firme>*{position:relative;z-index:1}
+.firme>.okvir{max-width:1280px}
+.firme+.tamno{border-top:1px solid #262626}
+.firme-slika-omot{position:relative}
 .firme-mreza{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .firme .uvod{color:#c9c9c9}
 .firme-cinjenice{display:grid;grid-template-columns:1fr 1fr;border:1px solid #333;background:rgba(0,0,0,.25);margin:28px 0}
@@ -132,9 +134,8 @@ p{margin:0 0 1em}
 .firme-cinjenice span{font-size:.86rem;color:#a9a9a9}
 .firme-kontakt{font-size:.9rem;color:#a9a9a9;margin-top:18px}
 .firme-kontakt a{color:#fff}
-.firme-slika{aspect-ratio:1/1;background:transparent!important}
-.firme-slika .ime-slike{border:1.5px dashed #444}
-.bedz-tim{position:absolute;z-index:2;right:6%;bottom:8%;background:var(--crvena);color:#fff;font-family:var(--naslov);font-weight:800;text-transform:uppercase;padding:8px 14px;letter-spacing:.06em;transform:rotate(-4deg)}
+.firme-slika{aspect-ratio:1/1;border-radius:4px}
+.bedz-tim{position:absolute;z-index:2;left:-10px;top:18px;background:var(--crvena);color:#fff;font-family:var(--naslov);font-weight:800;text-transform:uppercase;padding:8px 14px;letter-spacing:.06em;transform:rotate(-4deg)}
 
 .firme-detalji{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;margin-top:64px;padding-top:56px;border-top:1px solid #333}
 .prilike{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 32px}
@@ -246,7 +247,7 @@ p{margin:0 0 1em}
 
 /* ===== Tablet i telefon ===== */
 @media (max-width:920px){
-  section,.firme-omot{padding:64px 0}
+  section{padding:64px 0}
   .hero{padding:56px 0}
   .hero-mreza,.iznos-mreza,.firme-mreza,.firme-detalji,.zaglavlje{grid-template-columns:1fr;gap:36px}
   .zaglavlje{margin-bottom:32px}
@@ -256,8 +257,6 @@ p{margin:0 0 1em}
   .koraci{grid-template-columns:1fr;gap:28px}
   .korak{border-left:0;padding:0;border-top:2px solid var(--crna);padding-top:20px}
   .korak:first-child{border-top:0;padding-top:0}
-  .firme{padding:40px 22px}
-  .firme-omot .okvir{padding:0}
   .pecat{right:8px;top:-14px;width:86px;height:86px}
   .kartica-3d{order:-1}
 }
@@ -294,11 +293,10 @@ p{margin:0 0 1em}
         <div><b>62 radnje</b><span>u 36 gradova Srbije</span></div>
       </div>
     </div>
-    <!-- SLIKA 01 (hero): patike, poklon kutija i kartice. Može biti i animacija (vidi SLIKE.md) -->
+    <!-- SLIKA 01 (hero): Gift_1200x1200.jpg sa djaksport.com -->
     <div class="hero-slika-omot pojava">
       <div class="slika hero-slika">
-        <span class="ime-slike">01-hero.webp<br>1200 × 1200</span>
-        <img src="slike/01-hero.webp" alt="Đak Sport poklon kartice uz patike i poklon kutiju" width="1200" height="1200" fetchpriority="high" onerror="this.remove()">
+        <img src="https://www.djaksport.com/media/wysiwyg/gift-kartice/Gift_1200x1200.jpg" alt="Đak Sport poklon kartice uz patike i poklon kutiju" width="1200" height="1200" fetchpriority="high" onerror="this.remove()">
       </div>
       <div class="pecat"><b>62</b><span>radnje</span></div>
     </div>
@@ -353,9 +351,8 @@ p{margin:0 0 1em}
 </section>
 
 <!-- ================= 4. ZA FIRME (posebno istaknuto) ================= -->
-<div class="firme-omot" id="firme">
+<section class="firme tamno" id="firme" aria-labelledby="firme-naslov">
   <div class="okvir">
-    <section class="firme tamno" style="padding-top:64px;padding-bottom:64px" aria-labelledby="firme-naslov">
       <div class="firme-mreza">
         <div class="pojava">
           <div class="oznaka-sekcije">Za firme i kolektive</div>
@@ -371,12 +368,12 @@ p{margin:0 0 1em}
             <a class="dugme dugme-crveno" href="#upit">Pošaljite upit za firmu <span class="strelica">→</span></a>
             <a class="dugme dugme-obrub" href="mailto:veleprodaja@djaksport.com">veleprodaja@djaksport.com</a>
           </div>
-          <p class="firme-kontakt">Pišite nam direktno na <a href="mailto:veleprodaja@djaksport.com">veleprodaja@djaksport.com</a>. Javljamo se sa ponudom.</p>
         </div>
-        <!-- SLIKA 02: lepeza / gomila kartica, bez pozadine (PNG ili animacija). Vidi SLIKE.md -->
-        <div class="slika firme-slika pojava">
-          <span class="ime-slike">02-firme-kartice.png<br>1000 × 1000, providna pozadina<br>(ili 02-firme.mp4 / .webm)</span>
-          <img src="slike/02-firme-kartice.png" alt="Više Đak Sport poklon kartica za firme" width="1000" height="1000" loading="lazy" onerror="this.remove()">
+        <!-- SLIKA 02 (firme): Gift2_1200x1200.jpg sa djaksport.com -->
+        <div class="firme-slika-omot pojava">
+          <div class="slika firme-slika">
+            <img src="https://www.djaksport.com/media/wysiwyg/gift-kartice/Gift2_1200x1200.jpg" alt="Više Đak Sport poklon kartica za firme" width="1200" height="1200" loading="lazy" onerror="this.remove()">
+          </div>
           <span class="bedz-tim">Za ceo tim</span>
         </div>
       </div>
@@ -418,9 +415,8 @@ p{margin:0 0 1em}
           <p class="poruka" id="porukaForme" role="status">Hvala! Javićemo vam se sa ponudom.</p>
         </form>
       </div>
-    </section>
   </div>
-</div>
+</section>
 
 <!-- ================= 5. NAJBOLJI POKLON ================= -->
 <section class="tamno">

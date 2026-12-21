@@ -1,13 +1,13 @@
 # Poklon kartica: slike, animacije i stvari za proveru
 
-Sve slike idu u folder `poklon-kartica/slike/`, pod tačno ovim imenima. Dok slike nema, na stranici stoji siva površina sa imenom fajla, pa se vidi šta fali. Kad ubacite fajl, siva površina sama nestaje i ništa u HTML-u ne treba menjati.
+Slike 01 i 02 se učitavaju direktno sa djaksport.com (adrese su u `index.html`). Ostale slike idu u folder `poklon-kartica/slike/`, pod tačno ovim imenima. Dok slike nema, na stranici stoji siva površina sa imenom fajla, pa se vidi šta fali. Kad ubacite fajl, siva površina sama nestaje i ništa u HTML-u ne treba menjati.
 
 ## Spisak slika
 
 | # | Ime fajla | Gde je na stranici | Veličina (px) | Šta da bude na slici |
 |---|-----------|--------------------|---------------|----------------------|
-| 01 | `01-hero.webp` | Vrh stranice, desno od naslova „Poklon koji uvek pogodi broj“ | 1200 × 1200 (kvadrat) | Kao kod djaksport.me: patike, poklon kutija, kapa i lepeza kartica. Najvažnija slika. Može biti i animacija (vidi dole). |
-| 02 | `02-firme-kartice.png` | Tamni blok „Poklon za ceo tim“, desno | 1000 × 1000, **providna pozadina** | Lepeza ili gomila od 6 do 8 kartica, kao na crnogorskoj stranici. |
+| 01 | povezana sa djaksport.com: `Gift_1200x1200.jpg` | Vrh stranice, desno od naslova | 1200 × 1200 | Ubačeno ✓ |
+| 02 | povezana sa djaksport.com: `Gift2_1200x1200.jpg` | Sekcija „Poklon za ceo tim“, desno | 1200 × 1200 | Ubačeno ✓ |
 | 03 | `03-osoba-trkacica.webp` | „Za svakoga na vašem spisku“, prva kartica | 900 × 1200 (uspravno) | Devojka trči zimi. |
 | 04 | `04-osoba-mali-fudbaler.webp` | isto, druga kartica | 900 × 1200 | Dete otvara poklon (kopačke), porodica, Nova godina. |
 | 05 | `05-osoba-tata.webp` | isto, treća kartica | 900 × 1200 | Stariji muškarac u jakni, planina. |
