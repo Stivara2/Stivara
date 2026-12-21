@@ -107,7 +107,7 @@ p{margin:0 0 1em}
 .polje-iznos input{flex:1;border:0;font-family:var(--naslov);font-size:1.6rem;font-weight:800;padding:10px 14px;outline:0;min-width:0}
 .polje-iznos span{padding:0 14px;font-family:var(--naslov);font-weight:800;font-size:1.1rem;color:var(--siva)}
 .brzi{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.brzi button{font-family:var(--naslov);font-weight:700;font-size:1rem;letter-spacing:.04em;padding:8px 14px;border:1.5px solid var(--linija);background:#fff;cursor:pointer;transition:border-color .2s,color .2s}
+.brzi button{color:var(--crna);font-family:var(--naslov);font-weight:700;font-size:1rem;letter-spacing:.04em;padding:8px 14px;border:1.5px solid var(--linija);background:#fff;cursor:pointer;transition:border-color .2s,color .2s}
 .brzi button:hover,.brzi button[aria-pressed="true"]{border-color:var(--crvena);color:var(--crvena)}
 .mini-koraci{list-style:none;margin:26px 0;padding:0}
 .mini-koraci li{display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-top:1px solid var(--linija)}
@@ -145,16 +145,15 @@ p{margin:0 0 1em}
 .postupak .br{font-family:var(--naslov);font-weight:800;font-size:2rem;line-height:1;color:var(--crvena)}
 .postupak b{display:block;color:#fff;font-family:var(--naslov);text-transform:uppercase;font-size:1.1rem;letter-spacing:.02em}
 
-.forma{background:#fff;color:var(--crna);padding:32px}
-.forma h3{font-size:1.9rem;margin-bottom:4px}
-.forma .pod{color:var(--siva);font-size:.92rem;margin-bottom:20px}
-.forma .red{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.forma label{display:block;font-family:var(--naslov);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin:0 0 5px}
-.forma input,.forma select,.forma textarea{width:100%;font:inherit;padding:11px 13px;border:1.5px solid var(--linija);background:#fff;margin-bottom:14px;border-radius:0}
-.forma input:focus,.forma select:focus,.forma textarea:focus{outline:0;border-color:var(--crna)}
-.forma textarea{min-height:84px;resize:vertical}
+.forma{background:#fff;color:var(--crna);padding:36px}
+.forma h3{font-size:1.9rem;margin-bottom:6px}
+.forma .pod{color:var(--siva);font-size:.95rem;margin-bottom:18px}
+.forma .spisak{list-style:none;margin:0 0 26px;padding:0;border-top:1px solid var(--linija)}
+.forma .spisak li{padding:11px 0 11px 30px;border-bottom:1px solid var(--linija);position:relative;font-weight:500}
+.forma .spisak li::before{content:"";position:absolute;left:4px;top:50%;width:12px;height:2px;background:var(--crvena)}
 .forma .dugme{width:100%;justify-content:center}
-.forma .poruka{display:none;margin:14px 0 0;padding:12px 14px;background:#e9f7ee;color:#14532d;font-weight:600}
+.forma .mejl-adresa{margin:14px 0 0;text-align:center;font-size:.92rem;color:var(--siva)}
+.forma .mejl-adresa a{color:var(--crna);font-weight:700}
 
 /* ===== NAJBOLJI POKLON (tamna traka) ===== */
 .tamno{background:var(--crna);color:#fff}
@@ -267,7 +266,6 @@ p{margin:0 0 1em}
   .firme-cinjenice div{border-right:0!important;border-bottom:1px solid #333!important}
   .firme-cinjenice div:last-child{border-bottom:0!important}
   .forma{padding:22px}
-  .forma .red{grid-template-columns:1fr;gap:0}
   .plutajuce{padding:12px 8px;font-size:.85rem}
 }
 </style>
@@ -366,8 +364,8 @@ p{margin:0 0 1em}
             <div><b>Jedna kartica za sve</b><span>Važi u 62 radnje, i u THE SPOT-u</span></div>
           </div>
           <div class="dugmad">
-            <a class="dugme dugme-crveno" href="#upit">Pošaljite upit za firmu <span class="strelica">→</span></a>
-            <a class="dugme dugme-obrub" href="mailto:veleprodaja@djaksport.com">veleprodaja@djaksport.com</a>
+            <a class="dugme dugme-crveno" href="mailto:veleprodaja@djaksport.com?subject=Upit%20za%20poklon%20kartice%20-%20firma&amp;body=Po%C5%A1tovani%2C%0A%0Azainteresovani%20smo%20za%20%C4%90ak%20Sport%20poklon%20kartice%20za%20na%C5%A1u%20firmu.%0A%0ANaziv%20firme%3A%0AKontakt%20osoba%3A%0ATelefon%3A%0AOkvirni%20broj%20kartica%3A%0AIznos%20po%20kartici%20%28RSD%29%3A%0A%C5%BDeljeni%20rok%3A%0ANapomena%3A%0A%0AHvala%2C%0A">Pošaljite upit mejlom <span class="strelica">→</span></a>
+            <a class="dugme dugme-obrub" href="#upit">Šta da napišete</a>
           </div>
         </div>
         <!-- SLIKA 02 (firme): Gift2_1200x1200.jpg sa djaksport.com -->
@@ -394,24 +392,19 @@ p{margin:0 0 1em}
           </ol>
         </div>
 
-        <form class="forma pojava" id="upit" novalidate>
-          <h3>Upit za firme</h3>
-          <p class="pod">Popunite koliko znate, javljamo se sa ponudom.</p>
-          <label for="f-firma">Naziv firme *</label><input id="f-firma" name="firma" required autocomplete="organization">
-          <div class="red">
-            <div><label for="f-ime">Kontakt osoba *</label><input id="f-ime" name="ime" required autocomplete="name"></div>
-            <div><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel"></div>
-          </div>
-          <label for="f-mail">E-mail *</label><input id="f-mail" name="email" type="email" required autocomplete="email">
-          <div class="red">
-            <div><label for="f-broj">Broj kartica</label>
-              <select id="f-broj" name="broj_kartica"><option>do 10</option><option>10 do 50</option><option>50 do 200</option><option>preko 200</option></select></div>
-            <div><label for="f-iznos">Iznos po kartici (RSD)</label><input id="f-iznos" name="iznos_po_kartici" inputmode="numeric" placeholder="npr. 5.000"></div>
-          </div>
-          <label for="f-poruka">Napomena</label><textarea id="f-poruka" name="napomena" placeholder="Rok, različiti iznosi, grad isporuke…"></textarea>
-          <button class="dugme dugme-crveno" type="submit">Pošalji upit <span class="strelica">→</span></button>
-          <p class="poruka" id="porukaForme" role="status">Hvala! Javićemo vam se sa ponudom.</p>
-        </form>
+        <div class="forma pojava" id="upit">
+          <h3>Pošaljite upit mejlom</h3>
+          <p class="pod">Napišite nam ove podatke, a mi vam šaljemo ponudu i predračun:</p>
+          <ul class="spisak">
+            <li>Naziv firme</li>
+            <li>Kontakt osoba i telefon</li>
+            <li>Okvirni broj kartica</li>
+            <li>Iznos po kartici (isti za sve ili različit)</li>
+            <li>Željeni rok</li>
+          </ul>
+          <a class="dugme dugme-crveno" href="mailto:veleprodaja@djaksport.com?subject=Upit%20za%20poklon%20kartice%20-%20firma&amp;body=Po%C5%A1tovani%2C%0A%0Azainteresovani%20smo%20za%20%C4%90ak%20Sport%20poklon%20kartice%20za%20na%C5%A1u%20firmu.%0A%0ANaziv%20firme%3A%0AKontakt%20osoba%3A%0ATelefon%3A%0AOkvirni%20broj%20kartica%3A%0AIznos%20po%20kartici%20%28RSD%29%3A%0A%C5%BDeljeni%20rok%3A%0ANapomena%3A%0A%0AHvala%2C%0A">Otvori mejl za upit <span class="strelica">→</span></a>
+          <p class="mejl-adresa">ili pišite direktno na <a href="mailto:veleprodaja@djaksport.com">veleprodaja@djaksport.com</a></p>
+        </div>
       </div>
   </div>
 </section>
@@ -500,7 +493,7 @@ p{margin:0 0 1em}
       <details><summary>Da li ceo iznos mora da se potroši odjednom?</summary><p>Ne. Ako je kupovina manja od iznosa na kartici, ostatak ostaje za sledeću kupovinu. Ako je veća, razliku doplaćujete gotovinom ili karticom.</p></details>
       <details><summary>Kako da proverim stanje na kartici?</summary><p>Na kasi u bilo kojoj Đak Sport radnji ili pozivom radnje.</p></details>
       <details><summary>Da li karticu mogu da zamenim za novac?</summary><p>Ne. Kartica služi samo za kupovinu u Đak Sport radnjama.</p></details>
-      <details><summary>Da li firme mogu da poruče kartice za zaposlene?</summary><p>Da, i za to imamo posebne uslove. Pošaljite <a href="#upit">upit za firme</a> i dobićete ponudu, predračun i fakturu na firmu.</p></details>
+      <details><summary>Da li firme mogu da poruče kartice za zaposlene?</summary><p>Da, i za to imamo posebne uslove. Pišite na <a href="mailto:veleprodaja@djaksport.com">veleprodaja@djaksport.com</a> i dobićete ponudu, predračun i fakturu na firmu.</p></details>
     </div>
   </div>
 </section>
@@ -614,16 +607,6 @@ const RADNJE = [{"grad": "Beograd", "radnje": [{"n": "005", "d": "Zemun", "a": "
     if (upit && pogodjeni.length === 1) otvori(pogodjeni[0]);
     else if (aktivno && aktivno.hidden) zatvori();
     else if (aktivno) { popuni(gradovi[aktivno.dataset.i]); smesti(); }
-  });
-
-  /* ---------- forma za firme ---------- */
-  /* TODO: povezati sa pravim prijemom upita (e-mail servis, CRM ili backend). Sada samo proverava polja. */
-  const forma = document.getElementById('upit');
-  forma.addEventListener('submit', e => {
-    e.preventDefault();
-    const lose = [...forma.querySelectorAll('[required]')].find(p => !p.value.trim() || !p.checkValidity());
-    if (lose){ lose.focus(); lose.reportValidity && lose.reportValidity(); return; }
-    document.getElementById('porukaForme').style.display = 'block';
   });
 
   /* ---------- pojavljivanje pri skrolovanju ---------- */

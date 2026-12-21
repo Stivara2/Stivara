@@ -47,30 +47,9 @@ Otvorite `poklon-kartica-magento.html` u Notepadu ili VS Code-u, označite **sve
 
 Kliknite **Save**.
 
-## 3. Forma za firme
+## 3. Upiti firmi
 
-Forma šalje upit preko **ugrađene Magento kontakt forme** (`/contact/index/post/`). Ništa dodatno ne treba instalirati. Sva polja (firma, kontakt osoba, telefon, e-mail, broj kartica, iznos, napomena) stižu kao jedna poruka koja počinje sa „UPIT ZA POKLON KARTICE (firme)“.
-
-Proverite u **Stores → Configuration → General → Contacts**:
-
-- **Contact Us → Enable Contact Us: Yes**
-- **Email Options → Send Emails To**: ostaje postojeća adresa, ne menjajte je.
-
-Upiti firmi stižu na tu adresu, zajedno sa običnim porukama sa stranice Kontakt. Da bi završili na veleprodaji, osoba koja upravlja tim sandučetom treba da napravi **pravilo za prosleđivanje**:
-
-- **Uslov:** tekst poruke sadrži `UPIT ZA POKLON KARTICE`
-- **Radnja:** prosledi na `veleprodaja@djaksport.com` (i, po želji, premesti u poseban folder)
-
-Gde se pravi:
-- **Gmail / Google Workspace:** Settings → Filters and Blocked Addresses → Create a new filter → u polje „Has the words“ upišite `"UPIT ZA POKLON KARTICE"` → Forward it to. Adresa za prosleđivanje mora prvo da se potvrdi u Settings → Forwarding.
-- **Outlook / Microsoft 365:** Settings → Mail → Rules → Add new rule → Condition: Message body includes `UPIT ZA POKLON KARTICE` → Action: Forward to.
-- **Drugi mejl servisi** (cPanel, hosting): Email Filters, sa istim uslovom i radnjom.
-
-Ako je pravilo dobro podešeno, probni upit iz koraka 5 stiže na oba sandučeta.
-
-Posle slanja Magento prebacuje kupca na stranicu **Kontakt** sa svojom standardnom porukom zahvalnosti. Tako radi ugrađena forma.
-
-**Ako forma ne prolazi:** proverite **Stores → Configuration → Security → Google reCAPTCHA Storefront → Enable for Contact Us**. Ako je uključeno, Magento odbija formu bez reCAPTCHA provere. Javite mi pa ću je prilagoditi.
+Na stranici nema forme. Dugmad „Pošaljite upit mejlom“ i „Otvori mejl za upit“ otvaraju mejl program kupca sa već upisanom adresom `veleprodaja@djaksport.com`, temom „Upit za poklon kartice - firma“ i šablonom (naziv firme, kontakt osoba, telefon, broj kartica, iznos, rok). U Magentu ništa ne treba podešavati.
 
 ## 4. Očistite keš
 
@@ -86,7 +65,7 @@ Magento ne prikazuje isključene CMS stranice ni adminu (vraća 404). Zato stran
 - [ ] Klik na grad (npr. Niš) otvara radnje ispod tog reda.
 - [ ] Pretraga „spot“ prikazuje Beograd, Novi Sad i Valjevo.
 - [ ] Crveno dugme „Za firme“ na desnoj ivici vodi do sekcije za firme.
-- [ ] Probni upit iz forme stigne na kontakt adresu i prosledi se na veleprodaja@djaksport.com.
+- [ ] Dugme „Otvori mejl za upit“ otvara mejl ka veleprodaja@djaksport.com sa popunjenim šablonom.
 - [ ] Sve isto proverite na telefonu.
 
 Kad je sve u redu, promenite URL Key u **`poklon-kartica`**, sačuvajte i ponovo očistite keš. Ako Magento pita da li da napravi preusmerenje (Create Permanent Redirect), možete isključiti, jer test adresu niko nije koristio.

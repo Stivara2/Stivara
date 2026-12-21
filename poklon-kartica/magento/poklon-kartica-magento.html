@@ -89,7 +89,7 @@
 #djak-poklon .polje-iznos input{flex:1;border:0;font-family:var(--naslov);font-size:25.6px;font-weight:800;padding:10px 14px;outline:0;min-width:0}
 #djak-poklon .polje-iznos span{padding:0 14px;font-family:var(--naslov);font-weight:800;font-size:17.6px;color:var(--siva)}
 #djak-poklon .brzi{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-#djak-poklon .brzi button{font-family:var(--naslov);font-weight:700;font-size:16px;letter-spacing:.04em;padding:8px 14px;border:1.5px solid var(--linija);background:#fff;cursor:pointer;transition:border-color .2s,color .2s}
+#djak-poklon .brzi button{color:var(--crna);font-family:var(--naslov);font-weight:700;font-size:16px;letter-spacing:.04em;padding:8px 14px;border:1.5px solid var(--linija);background:#fff;cursor:pointer;transition:border-color .2s,color .2s}
 #djak-poklon .brzi button:hover,#djak-poklon .brzi button[aria-pressed="true"]{border-color:var(--crvena);color:var(--crvena)}
 #djak-poklon .mini-koraci{list-style:none;margin:26px 0;padding:0}
 #djak-poklon .mini-koraci li{display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-top:1px solid var(--linija)}
@@ -123,16 +123,15 @@
 #djak-poklon .postupak li{display:grid;grid-template-columns:52px 1fr;padding:14px 0;border-top:1px solid #2e2e2e;color:#b9b9b9;font-size:15.2px}
 #djak-poklon .postupak .br{font-family:var(--naslov);font-weight:800;font-size:32px;line-height:1;color:var(--crvena)}
 #djak-poklon .postupak b{display:block;color:#fff;font-family:var(--naslov);text-transform:uppercase;font-size:17.6px;letter-spacing:.02em}
-#djak-poklon .forma{background:#fff;color:var(--crna);padding:32px}
-#djak-poklon .forma h3{font-size:30.4px;margin-bottom:4px}
-#djak-poklon .forma .pod{color:var(--siva);font-size:14.72px;margin-bottom:20px}
-#djak-poklon .forma .red{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#djak-poklon .forma label{display:block;font-family:var(--naslov);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12.8px;margin:0 0 5px}
-#djak-poklon .forma input,#djak-poklon .forma select,#djak-poklon .forma textarea{width:100%;font:inherit;padding:11px 13px;border:1.5px solid var(--linija);background:#fff;margin-bottom:14px;border-radius:0}
-#djak-poklon .forma input:focus,#djak-poklon .forma select:focus,#djak-poklon .forma textarea:focus{outline:0;border-color:var(--crna)}
-#djak-poklon .forma textarea{min-height:84px;resize:vertical}
+#djak-poklon .forma{background:#fff;color:var(--crna);padding:36px}
+#djak-poklon .forma h3{font-size:30.4px;margin-bottom:6px}
+#djak-poklon .forma .pod{color:var(--siva);font-size:15.2px;margin-bottom:18px}
+#djak-poklon .forma .spisak{list-style:none;margin:0 0 26px;padding:0;border-top:1px solid var(--linija)}
+#djak-poklon .forma .spisak li{padding:11px 0 11px 30px;border-bottom:1px solid var(--linija);position:relative;font-weight:500}
+#djak-poklon .forma .spisak li::before{content:"";position:absolute;left:4px;top:50%;width:12px;height:2px;background:var(--crvena)}
 #djak-poklon .forma .dugme{width:100%;justify-content:center}
-#djak-poklon .forma .poruka{display:none;margin:14px 0 0;padding:12px 14px;background:#e9f7ee;color:#14532d;font-weight:600}
+#djak-poklon .forma .mejl-adresa{margin:14px 0 0;text-align:center;font-size:14.72px;color:var(--siva)}
+#djak-poklon .forma .mejl-adresa a{color:var(--crna);font-weight:700}
 #djak-poklon .tamno{background:var(--crna);color:#fff}
 #djak-poklon .razlozi{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:40px;padding-top:32px;border-top:1px solid #2e2e2e}
 #djak-poklon .razlozi .br{font-family:var(--kurziv);font-style:italic;color:var(--crvena);font-size:24px}
@@ -224,7 +223,6 @@
 #djak-poklon .firme-cinjenice div{border-right:0!important;border-bottom:1px solid #333!important}
 #djak-poklon .firme-cinjenice div:last-child{border-bottom:0!important}
 #djak-poklon .forma{padding:22px}
-#djak-poklon .forma .red{grid-template-columns:1fr;gap:0}
 #djak-poklon .plutajuce{padding:12px 8px;font-size:13.6px}}
 #djak-poklon{font-size:16px;text-align:left}
 #djak-poklon h1,#djak-poklon h2,#djak-poklon h3{color:inherit}
@@ -233,6 +231,13 @@
 #djak-poklon .postupak li,#djak-poklon .mini-koraci li,#djak-poklon .prilike li{margin:0}
 #djak-poklon .prilike{margin-bottom:32px}
 #djak-poklon label{font-weight:700}
+/* dugmad i polja: tema (npr. Luma) im zadaje boju, visinu i senke koje bi pokvarile izgled */
+#djak-poklon button,#djak-poklon input{height:auto;min-height:0;box-shadow:none;text-shadow:none;border-radius:0;text-transform:none;line-height:1.2;vertical-align:middle}
+#djak-poklon .dugme{height:auto;min-height:0}
+#djak-poklon .brzi button:not([aria-pressed="true"]):not(:hover){color:#111111}
+#djak-poklon .polje-iznos input{background:#fff;color:#111111;border:0}
+#djak-poklon .pretraga input{background:transparent;color:#fff;border:0}
+#djak-poklon input:focus{box-shadow:none}
 /* Magento okvir oko sadržaja: stranica ide od ivice do ivice. Radi na bilo kom URL ključu. */
 body:has(#djak-poklon) .page-main{max-width:none;padding-left:0;padding-right:0}
 body:has(#djak-poklon) .columns .column.main{padding:0;float:none;width:100%}
@@ -335,8 +340,8 @@ body:has(#djak-poklon) .page-title-wrapper{display:none}
             <div><b>Jedna kartica za sve</b><span>Važi u 62 radnje, i u THE SPOT-u</span></div>
           </div>
           <div class="dugmad">
-            <a class="dugme dugme-crveno" href="#upit">Pošaljite upit za firmu <span class="strelica">→</span></a>
-            <a class="dugme dugme-obrub" href="mailto:veleprodaja@djaksport.com">veleprodaja@djaksport.com</a>
+            <a class="dugme dugme-crveno" href="mailto:veleprodaja@djaksport.com?subject=Upit%20za%20poklon%20kartice%20-%20firma&amp;body=Po%C5%A1tovani%2C%0A%0Azainteresovani%20smo%20za%20%C4%90ak%20Sport%20poklon%20kartice%20za%20na%C5%A1u%20firmu.%0A%0ANaziv%20firme%3A%0AKontakt%20osoba%3A%0ATelefon%3A%0AOkvirni%20broj%20kartica%3A%0AIznos%20po%20kartici%20%28RSD%29%3A%0A%C5%BDeljeni%20rok%3A%0ANapomena%3A%0A%0AHvala%2C%0A">Pošaljite upit mejlom <span class="strelica">→</span></a>
+            <a class="dugme dugme-obrub" href="#upit">Šta da napišete</a>
           </div>
         </div>
         <!-- SLIKA 02 (firme): Gift2_1200x1200.jpg sa djaksport.com -->
@@ -363,28 +368,19 @@ body:has(#djak-poklon) .page-title-wrapper{display:none}
           </ol>
         </div>
 
-        <form class="forma pojava" id="upit" novalidate method="post" action="/contact/index/post/">
-          <input type="hidden" name="name" value="">
-          <input type="hidden" name="telephone" value="">
-          <input type="hidden" name="comment" value="">
-          <input type="hidden" name="hideit" value="">
-          <h3>Upit za firme</h3>
-          <p class="pod">Popunite koliko znate, javljamo se sa ponudom.</p>
-          <label for="f-firma">Naziv firme *</label><input id="f-firma" name="firma" required autocomplete="organization">
-          <div class="red">
-            <div><label for="f-ime">Kontakt osoba *</label><input id="f-ime" name="ime" required autocomplete="name"></div>
-            <div><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel"></div>
-          </div>
-          <label for="f-mail">E-mail *</label><input id="f-mail" name="email" type="email" required autocomplete="email">
-          <div class="red">
-            <div><label for="f-broj">Broj kartica</label>
-              <select id="f-broj" name="broj_kartica"><option>do 10</option><option>10 do 50</option><option>50 do 200</option><option>preko 200</option></select></div>
-            <div><label for="f-iznos">Iznos po kartici (RSD)</label><input id="f-iznos" name="iznos_po_kartici" inputmode="numeric" placeholder="npr. 5.000"></div>
-          </div>
-          <label for="f-poruka">Napomena</label><textarea id="f-poruka" name="napomena" placeholder="Rok, različiti iznosi, grad isporuke…"></textarea>
-          <button class="dugme dugme-crveno" type="submit">Pošalji upit <span class="strelica">→</span></button>
-          <p class="poruka" id="porukaForme" role="status">Hvala! Javićemo vam se sa ponudom.</p>
-        </form>
+        <div class="forma pojava" id="upit">
+          <h3>Pošaljite upit mejlom</h3>
+          <p class="pod">Napišite nam ove podatke, a mi vam šaljemo ponudu i predračun:</p>
+          <ul class="spisak">
+            <li>Naziv firme</li>
+            <li>Kontakt osoba i telefon</li>
+            <li>Okvirni broj kartica</li>
+            <li>Iznos po kartici (isti za sve ili različit)</li>
+            <li>Željeni rok</li>
+          </ul>
+          <a class="dugme dugme-crveno" href="mailto:veleprodaja@djaksport.com?subject=Upit%20za%20poklon%20kartice%20-%20firma&amp;body=Po%C5%A1tovani%2C%0A%0Azainteresovani%20smo%20za%20%C4%90ak%20Sport%20poklon%20kartice%20za%20na%C5%A1u%20firmu.%0A%0ANaziv%20firme%3A%0AKontakt%20osoba%3A%0ATelefon%3A%0AOkvirni%20broj%20kartica%3A%0AIznos%20po%20kartici%20%28RSD%29%3A%0A%C5%BDeljeni%20rok%3A%0ANapomena%3A%0A%0AHvala%2C%0A">Otvori mejl za upit <span class="strelica">→</span></a>
+          <p class="mejl-adresa">ili pišite direktno na <a href="mailto:veleprodaja@djaksport.com">veleprodaja@djaksport.com</a></p>
+        </div>
       </div>
   </div>
 </section>
@@ -473,7 +469,7 @@ body:has(#djak-poklon) .page-title-wrapper{display:none}
       <details><summary>Da li ceo iznos mora da se potroši odjednom?</summary><p>Ne. Ako je kupovina manja od iznosa na kartici, ostatak ostaje za sledeću kupovinu. Ako je veća, razliku doplaćujete gotovinom ili karticom.</p></details>
       <details><summary>Kako da proverim stanje na kartici?</summary><p>Na kasi u bilo kojoj Đak Sport radnji ili pozivom radnje.</p></details>
       <details><summary>Da li karticu mogu da zamenim za novac?</summary><p>Ne. Kartica služi samo za kupovinu u Đak Sport radnjama.</p></details>
-      <details><summary>Da li firme mogu da poruče kartice za zaposlene?</summary><p>Da, i za to imamo posebne uslove. Pošaljite <a href="#upit">upit za firme</a> i dobićete ponudu, predračun i fakturu na firmu.</p></details>
+      <details><summary>Da li firme mogu da poruče kartice za zaposlene?</summary><p>Da, i za to imamo posebne uslove. Pišite na <a href="mailto:veleprodaja@djaksport.com">veleprodaja@djaksport.com</a> i dobićete ponudu, predračun i fakturu na firmu.</p></details>
     </div>
   </div>
 </section>
@@ -587,34 +583,6 @@ const RADNJE = [{"grad": "Beograd", "radnje": [{"n": "005", "d": "Zemun", "a": "
     if (upit && pogodjeni.length === 1) otvori(pogodjeni[0]);
     else if (aktivno && aktivno.hidden) zatvori();
     else if (aktivno) { popuni(gradovi[aktivno.dataset.i]); smesti(); }
-  });
-
-  /* ---------- forma za firme: šalje se preko Magento kontakt forme ---------- */
-  const forma = document.getElementById('upit');
-  forma.addEventListener('submit', e => {
-    e.preventDefault();
-    const lose = [...forma.querySelectorAll('[required]')].find(p => !p.value.trim() || !p.checkValidity());
-    if (lose){ lose.focus(); lose.reportValidity && lose.reportValidity(); return; }
-    const v = id => document.getElementById(id).value.trim();
-    forma.elements.name.value = v('f-ime') + ' (' + v('f-firma') + ')';
-    forma.elements.telephone.value = v('f-tel');
-    forma.elements.comment.value = [
-      'UPIT ZA POKLON KARTICE (firme)',
-      'Firma: ' + v('f-firma'),
-      'Kontakt osoba: ' + v('f-ime'),
-      'Telefon: ' + (v('f-tel') || '-'),
-      'E-mail: ' + v('f-mail'),
-      'Broj kartica: ' + v('f-broj'),
-      'Iznos po kartici: ' + (v('f-iznos') ? v('f-iznos') + ' RSD' : '-'),
-      'Napomena: ' + (v('f-poruka') || '-')
-    ].join('\n');
-    /* Magento traži form_key; obično ga sam doda, a ako nije, uzimamo ga iz kolačića */
-    if (!forma.elements.form_key){
-      const m = document.cookie.match(/(?:^|; )form_key=([^;]+)/);
-      if (m){ const k = document.createElement('input'); k.type = 'hidden'; k.name = 'form_key'; k.value = decodeURIComponent(m[1]); forma.appendChild(k); }
-    }
-    forma.querySelector('button[type="submit"]').disabled = true;
-    HTMLFormElement.prototype.submit.call(forma);
   });
 
   /* ---------- pojavljivanje pri skrolovanju ---------- */

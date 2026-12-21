@@ -6,7 +6,7 @@ Pokretanje (iz foldera poklon-kartica):  python3 napravi_magento.py
 - uzima samo sadržaj stranice (bez <html>, <head>, <body>), jer header i footer daje Magento tema;
 - sav CSS zatvara u #djak-poklon, da ne dira header, meni i footer teme;
 - rem pretvara u px, jer neke teme (npr. Luma) menjaju osnovnu veličinu fonta;
-- formu za firme šalje preko Magento kontakt forme (/contact/index/post/).
+- upit firmi ide samo mejlom (mailto), bez forme.
 """
 import re
 from pathlib import Path
@@ -75,6 +75,13 @@ css += f"""
 {OMOT} .postupak li,{OMOT} .mini-koraci li,{OMOT} .prilike li{{margin:0}}
 {OMOT} .prilike{{margin-bottom:32px}}
 {OMOT} label{{font-weight:700}}
+/* dugmad i polja: tema (npr. Luma) im zadaje boju, visinu i senke koje bi pokvarile izgled */
+{OMOT} button,{OMOT} input{{height:auto;min-height:0;box-shadow:none;text-shadow:none;border-radius:0;text-transform:none;line-height:1.2;vertical-align:middle}}
+{OMOT} .dugme{{height:auto;min-height:0}}
+{OMOT} .brzi button:not([aria-pressed="true"]):not(:hover){{color:#111111}}
+{OMOT} .polje-iznos input{{background:#fff;color:#111111;border:0}}
+{OMOT} .pretraga input{{background:transparent;color:#fff;border:0}}
+{OMOT} input:focus{{box-shadow:none}}
 /* Magento okvir oko sadržaja: stranica ide od ivice do ivice. Radi na bilo kom URL ključu. */
 body:has({OMOT}) .page-main{{max-width:none;padding-left:0;padding-right:0}}
 body:has({OMOT}) .columns .column.main{{padding:0;float:none;width:100%}}
@@ -88,50 +95,6 @@ body:has({OMOT}) .page-title-wrapper{{display:none}}
 telo = re.sub(r"style=\"[^\"]*\"", lambda m: rem_u_px(m.group(0)), telo)
 telo = telo.replace('<header class="hero">', '<div class="hero">').replace("</header>", "</div>")
 telo = telo.replace("<main>", '<div class="sadrzaj-stranice">').replace("</main>", "</div>")
-
-# forma ide na Magento kontakt formu
-telo = telo.replace(
-    '<form class="forma pojava" id="upit" novalidate>',
-    '<form class="forma pojava" id="upit" novalidate method="post" action="/contact/index/post/">\n'
-    '          <input type="hidden" name="name" value="">\n'
-    '          <input type="hidden" name="telephone" value="">\n'
-    '          <input type="hidden" name="comment" value="">\n'
-    '          <input type="hidden" name="hideit" value="">',
-)
-# e-mail polje se u Magento kontakt formi zove „email“, što već jeste
-stari_submit = re.search(
-    r"  /\* ---------- forma za firme ---------- \*/.*?\n  \}\);\n", telo, re.S
-).group(0)
-novi_submit = r"""  /* ---------- forma za firme: šalje se preko Magento kontakt forme ---------- */
-  const forma = document.getElementById('upit');
-  forma.addEventListener('submit', e => {
-    e.preventDefault();
-    const lose = [...forma.querySelectorAll('[required]')].find(p => !p.value.trim() || !p.checkValidity());
-    if (lose){ lose.focus(); lose.reportValidity && lose.reportValidity(); return; }
-    const v = id => document.getElementById(id).value.trim();
-    forma.elements.name.value = v('f-ime') + ' (' + v('f-firma') + ')';
-    forma.elements.telephone.value = v('f-tel');
-    forma.elements.comment.value = [
-      'UPIT ZA POKLON KARTICE (firme)',
-      'Firma: ' + v('f-firma'),
-      'Kontakt osoba: ' + v('f-ime'),
-      'Telefon: ' + (v('f-tel') || '-'),
-      'E-mail: ' + v('f-mail'),
-      'Broj kartica: ' + v('f-broj'),
-      'Iznos po kartici: ' + (v('f-iznos') ? v('f-iznos') + ' RSD' : '-'),
-      'Napomena: ' + (v('f-poruka') || '-')
-    ].join('\n');
-    /* Magento traži form_key; obično ga sam doda, a ako nije, uzimamo ga iz kolačića */
-    if (!forma.elements.form_key){
-      const m = document.cookie.match(/(?:^|; )form_key=([^;]+)/);
-      if (m){ const k = document.createElement('input'); k.type = 'hidden'; k.name = 'form_key'; k.value = decodeURIComponent(m[1]); forma.appendChild(k); }
-    }
-    forma.querySelector('button[type="submit"]').disabled = true;
-    HTMLFormElement.prototype.submit.call(forma);
-  });
-"""
-telo = telo.replace(stari_submit, novi_submit)
-assert "Magento kontakt forme" in telo
 
 fontovi = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
