@@ -54,9 +54,19 @@ Forma šalje upit preko **ugrađene Magento kontakt forme** (`/contact/index/pos
 Proverite u **Stores → Configuration → General → Contacts**:
 
 - **Contact Us → Enable Contact Us: Yes**
-- **Email Options → Send Emails To**: ovde piše na koju adresu stižu poruke.
-  - Ako tu stavite `veleprodaja@djaksport.com`, tamo će stizati **i sve obične poruke sa stranice Kontakt**.
-  - Ako to ne želite, ostavite postojeću adresu i u mejl programu napravite pravilo: poruke čiji tekst sadrži „UPIT ZA POKLON KARTICE“ prosledi na veleprodaja@djaksport.com.
+- **Email Options → Send Emails To**: ostaje postojeća adresa, ne menjajte je.
+
+Upiti firmi stižu na tu adresu, zajedno sa običnim porukama sa stranice Kontakt. Da bi završili na veleprodaji, osoba koja upravlja tim sandučetom treba da napravi **pravilo za prosleđivanje**:
+
+- **Uslov:** tekst poruke sadrži `UPIT ZA POKLON KARTICE`
+- **Radnja:** prosledi na `veleprodaja@djaksport.com` (i, po želji, premesti u poseban folder)
+
+Gde se pravi:
+- **Gmail / Google Workspace:** Settings → Filters and Blocked Addresses → Create a new filter → u polje „Has the words“ upišite `"UPIT ZA POKLON KARTICE"` → Forward it to. Adresa za prosleđivanje mora prvo da se potvrdi u Settings → Forwarding.
+- **Outlook / Microsoft 365:** Settings → Mail → Rules → Add new rule → Condition: Message body includes `UPIT ZA POKLON KARTICE` → Action: Forward to.
+- **Drugi mejl servisi** (cPanel, hosting): Email Filters, sa istim uslovom i radnjom.
+
+Ako je pravilo dobro podešeno, probni upit iz koraka 5 stiže na oba sandučeta.
 
 Posle slanja Magento prebacuje kupca na stranicu **Kontakt** sa svojom standardnom porukom zahvalnosti. Tako radi ugrađena forma.
 
@@ -76,7 +86,7 @@ Magento ne prikazuje isključene CMS stranice ni adminu (vraća 404). Zato stran
 - [ ] Klik na grad (npr. Niš) otvara radnje ispod tog reda.
 - [ ] Pretraga „spot“ prikazuje Beograd, Novi Sad i Valjevo.
 - [ ] Crveno dugme „Za firme“ na desnoj ivici vodi do sekcije za firme.
-- [ ] Probni upit iz forme stigne na mejl.
+- [ ] Probni upit iz forme stigne na kontakt adresu i prosledi se na veleprodaja@djaksport.com.
 - [ ] Sve isto proverite na telefonu.
 
 Kad je sve u redu, promenite URL Key u **`poklon-kartica`**, sačuvajte i ponovo očistite keš. Ako Magento pita da li da napravi preusmerenje (Create Permanent Redirect), možete isključiti, jer test adresu niko nije koristio.
