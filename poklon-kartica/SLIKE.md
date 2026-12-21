@@ -25,12 +25,12 @@ Djaksport.me blokira automatsko čitanje (Cloudflare), pa nisam mogao da proveri
 - **Koristite MP4 (H.264) + WebM**, bez zvuka, 3 do 8 sekundi, u petlji. U HTML-u je već spremno: `<video autoplay muted loop playsinline>`, ponaša se tačno kao gif.
 - Ciljna veličina: ispod 1,5 MB po fajlu. Iz Photoshopa/After Effectsa izvezite MP4, a WebM možete dobiti ovako:
   ```bash
-  ffmpeg -i 06-firme.mp4 -c:v libvpx-vp9 -b:v 0 -crf 34 -an 06-firme.webm
+  ffmpeg -i 01-hero.mp4 -c:v libvpx-vp9 -b:v 0 -crf 34 -an 01-hero.webm
   ```
-- Za male animirane ikonice (koraci 03–05) može i **animirani WebP**: isto ime fajla, ista `<img>` oznaka, ništa se ne menja.
+- Za slike sa providnom pozadinom (03) može i **animirani WebP**: isto ime fajla, ista `<img>` oznaka, ništa se ne menja.
 - Ako imate gotov gif, pretvorite ga:
   ```bash
-  ffmpeg -i animacija.gif -movflags faststart -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" 06-firme.mp4
+  ffmpeg -i animacija.gif -movflags faststart -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" 01-hero.mp4
   ```
 
 Ako je slika 01 ili 03 animacija, u `index.html` zamenite `<img …>` za tu sliku ovim (ime prilagodite):
@@ -55,7 +55,7 @@ Ovo su tvrdnje koje sam upisao da stranica izgleda završeno. Potvrdite ih ili i
 - „Kartice na adresu firme ili preuzimanje u radnji“, „kartica se dobija odmah na kasi“
 - „Ponuda najkasnije narednog radnog dana“, „radnim danima 08–16h“
 - Rok važenja „12 meseci“ u brojkama na vrhu stranice
-- Česta pitanja: rok važenja (stoji `[UPISATI ROK]`), deljenje iznosa na više kupovina, provera stanja, zamena za gotovinu, izgubljena kartica.
+- Česta pitanja: rok važenja (stoji `[UPISATI ROK]`), deljenje iznosa na više kupovina, provera stanja, zamena za novac.
 
 ## Spisak radnji
 
