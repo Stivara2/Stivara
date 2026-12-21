@@ -1,6 +1,6 @@
 # Poklon kartica: slike, animacije i stvari za proveru
 
-Slike 01 i 02 se učitavaju direktno sa djaksport.com (adrese su u `index.html`). Ostale slike idu u folder `poklon-kartica/slike/`, pod tačno ovim imenima. Dok slike nema, na stranici stoji siva površina sa imenom fajla, pa se vidi šta fali. Kad ubacite fajl, siva površina sama nestaje i ništa u HTML-u ne treba menjati.
+Sve slike se učitavaju direktno sa djaksport.com (adrese su u `index.html`). Folder `poklon-kartica/slike/` trenutno nije potreban.
 
 ## Spisak slika
 
@@ -8,13 +8,11 @@ Slike 01 i 02 se učitavaju direktno sa djaksport.com (adrese su u `index.html`)
 |---|-----------|--------------------|---------------|----------------------|
 | 01 | povezana sa djaksport.com: `Gift_1200x1200.jpg` | Vrh stranice, desno od naslova | 1200 × 1200 | Ubačeno ✓ |
 | 02 | povezana sa djaksport.com: `Gift2_1200x1200.jpg` | Sekcija „Poklon za ceo tim“, desno | 1200 × 1200 | Ubačeno ✓ |
-| 03 | `03-osoba-trkacica.webp` | „Za svakoga na vašem spisku“, prva kartica | 900 × 1200 (uspravno) | Devojka trči zimi. |
-| 04 | `04-osoba-mali-fudbaler.webp` | isto, druga kartica | 900 × 1200 | Dete otvara poklon (kopačke), porodica, Nova godina. |
-| 05 | `05-osoba-tata.webp` | isto, treća kartica | 900 × 1200 | Stariji muškarac u jakni, planina. |
+| 03 | povezana sa djaksport.com: `03-osoba-trkacica.jpg` | „Za svakoga na vašem spisku“ | 900 × 1125 | Ubačeno ✓ |
+| 04 | povezana sa djaksport.com: `04-osoba-mali-fudbaler.jpg` | „Za svakoga na vašem spisku“ | 900 × 1125 | Ubačeno ✓ |
+| 05 | povezana sa djaksport.com: `05-osoba-tata.jpg` | „Za svakoga na vašem spisku“ | 900 × 1125 | Ubačeno ✓ |
 
 Kartica u sekciji „Ni 3.000, ni 5.000… Tačno koliko želite“ je napravljena u kodu (crno-crveni prelaz) i ne treba joj slika. Iznos se na njoj menja dok kupac kuca.
-
-Kod fotografija 03–05 donja trećina ide ispod teksta, pa važni delovi (lice, patike) treba da budu u gornje dve trećine.
 
 ## Animacije: koji format
 
@@ -58,7 +56,7 @@ Još je moj predlog i treba ga potvrditi ili izmeniti:
 
 ## Spisak radnji
 
-Podaci su iz `raspodela_radnji_.xlsx` (62 radnje, 36 gradova) i upisani su u `index.html`, u promenljivu `RADNJE` na dnu fajla.
+Podaci su iz `raspodela_radnji_.xlsx` i upisani su u `index.html`, u promenljivu `RADNJE` na dnu fajla. U tabeli su 62 radnje u 36 gradova, a na stranici piše 64 (po vašem podatku). **Dve radnje fale u tabeli**: pošaljite ih i dodaću ih u spisak.
 
 - Gradovi su prikazani u mreži, jedan pored drugog. Klik na grad otvara njegove radnje odmah ispod tog reda; pretraga radi po gradu, TC-u i adresi.
 - Pod **Beograd** su grupisani i Zemun, Novi Beograd, Surčin, Lazarevac, Obrenovac, Leštane i Mladenovac (sa nazivom dela grada iznad adrese).

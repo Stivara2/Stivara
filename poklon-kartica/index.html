@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poklon kartica | Đak Sport Srbija</title>
-<meta name="description" content="Đak Sport poklon kartica: vi upišete iznos, on bira patike, jaknu ili opremu. Posebna ponuda za firme. Važi u 62 radnje u Srbiji.">
+<meta name="description" content="Đak Sport poklon kartica: vi upišete iznos, on bira patike, jaknu ili opremu. Posebna ponuda za firme. Važi u 64 Đak Sport i THE SPOT radnje u Srbiji.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
@@ -165,7 +165,7 @@ p{margin:0 0 1em}
 
 /* ===== ZA SVAKOGA NA SPISKU ===== */
 .osobe{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.osoba{position:relative;aspect-ratio:3/4;color:#fff}
+.osoba{position:relative;aspect-ratio:4/5;color:#fff}
 .osoba .slika{position:absolute;inset:0}
 .osoba .preko{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 55%,transparent 75%)}
 .osoba .cena{position:absolute;top:16px;left:16px;background:var(--crvena);font-family:var(--naslov);font-weight:800;font-size:.9rem;padding:4px 9px;letter-spacing:.04em}
@@ -252,7 +252,8 @@ p{margin:0 0 1em}
   .hero-mreza,.iznos-mreza,.firme-mreza,.firme-detalji,.zaglavlje{grid-template-columns:1fr;gap:36px}
   .zaglavlje{margin-bottom:32px}
   .osobe{grid-template-columns:1fr}
-  .osoba{aspect-ratio:4/3}
+  .osoba{aspect-ratio:1/1}
+  .osoba .slika>img{object-position:center 20%}
   .razlozi{grid-template-columns:1fr 1fr}
   .koraci{grid-template-columns:1fr;gap:28px}
   .korak{border-left:0;padding:0;border-top:2px solid var(--crna);padding-top:20px}
@@ -281,7 +282,7 @@ p{margin:0 0 1em}
     <div class="pojava">
       <div class="oznaka-sekcije">Đak Sport poklon kartica</div>
       <h1>Poklon koji uvek <em>pogodi</em> broj.</h1>
-      <p class="uvod">Ne morate da znate da li nosi 42 ili 43. Na karticu uplatite <strong>koliko god želite</strong>, a on sam bira patike, jaknu ili opremu u nekoj od 62 Đak Sport radnje.</p>
+      <p class="uvod">Ne morate da znate da li nosi 42 ili 43. Na karticu uplatite <strong>koliko god želite</strong>, a on sam bira patike, jaknu ili opremu u nekoj od 64 radnje: u Đak Sportu ili u THE SPOT-u.</p>
       <div class="dugmad">
         <a class="dugme dugme-crveno" href="#iznos">Izaberi iznos <span class="strelica">→</span></a>
         <a class="dugme dugme-obrub" href="#radnje">Pronađi radnju</a>
@@ -290,7 +291,7 @@ p{margin:0 0 1em}
       <div class="cinjenice">
         <div><b>Iznos po želji</b><span>vi određujete vrednost</span></div>
         <div><b>12 meseci</b><span>važenje kartice</span></div>
-        <div><b>62 radnje</b><span>u 36 gradova Srbije</span></div>
+        <div><b>64 radnje</b><span>Đak Sport i THE SPOT</span></div>
       </div>
     </div>
     <!-- SLIKA 01 (hero): Gift_1200x1200.jpg sa djaksport.com -->
@@ -298,7 +299,7 @@ p{margin:0 0 1em}
       <div class="slika hero-slika">
         <img src="https://www.djaksport.com/media/wysiwyg/gift-kartice/Gift_1200x1200.jpg" alt="Đak Sport poklon kartice uz patike i poklon kutiju" width="1200" height="1200" fetchpriority="high" onerror="this.remove()">
       </div>
-      <div class="pecat"><b>62</b><span>radnje</span></div>
+      <div class="pecat"><b>64</b><span>radnje</span></div>
     </div>
   </div>
 </header>
@@ -321,7 +322,7 @@ p{margin:0 0 1em}
       <div class="kartica" aria-hidden="true">
         <div class="vrh">Đak Sport</div>
         <div class="vrednost"><span id="prikazIznosa">5.000</span><small>RSD</small><i class="kursor"></i></div>
-        <div class="dno"><span>Poklon kartica</span><span>62 radnje · Srbija</span></div>
+        <div class="dno"><span>Poklon kartica</span><span>Đak Sport · THE SPOT</span></div>
       </div>
     </div>
     <div class="pojava">
@@ -362,7 +363,7 @@ p{margin:0 0 1em}
             <div><b>Iznos po želji</b><span>Isti za sve ili različit po kartici</span></div>
             <div><b>Količinski popust</b><span>Bolji uslovi za veće porudžbine</span></div>
             <div><b>Faktura na firmu</b><span>Predračun i plaćanje virmanom</span></div>
-            <div><b>Jedna kartica za sve</b><span>Važi u 62 radnje u 36 gradova</span></div>
+            <div><b>Jedna kartica za sve</b><span>Važi u 64 radnje, i u THE SPOT-u</span></div>
           </div>
           <div class="dugmad">
             <a class="dugme dugme-crveno" href="#upit">Pošaljite upit za firmu <span class="strelica">→</span></a>
@@ -396,10 +397,7 @@ p{margin:0 0 1em}
         <form class="forma pojava" id="upit" novalidate>
           <h3>Upit za firme</h3>
           <p class="pod">Popunite koliko znate, javljamo se sa ponudom.</p>
-          <div class="red">
-            <div><label for="f-firma">Naziv firme *</label><input id="f-firma" name="firma" required autocomplete="organization"></div>
-            <div><label for="f-pib">PIB</label><input id="f-pib" name="pib" inputmode="numeric"></div>
-          </div>
+          <label for="f-firma">Naziv firme *</label><input id="f-firma" name="firma" required autocomplete="organization">
           <div class="red">
             <div><label for="f-ime">Kontakt osoba *</label><input id="f-ime" name="ime" required autocomplete="name"></div>
             <div><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel"></div>
@@ -427,7 +425,7 @@ p{margin:0 0 1em}
       <div class="pojava"><span class="br">01</span><h3>Uvek pravi broj</h3><p>Nema pogađanja veličine. Isproba u radnji i uzme ono što mu stoji.</p></div>
       <div class="pojava"><span class="br">02</span><h3>Bez zamene</h3><p>Nema vraćanja poklona i traženja računa. Sam bira od prvog dana.</p></div>
       <div class="pojava"><span class="br">03</span><h3>Kupuje se za minut</h3><p>Uđete u radnju, kažete iznos na kasi i kartica je gotova.</p></div>
-      <div class="pojava"><span class="br">04</span><h3>Tri koncepta, jedna kartica</h3><p>Važi u Đak Sport, THE SPOT i Đak Premium radnjama.</p></div>
+      <div class="pojava"><span class="br">04</span><h3>Važi i u THE SPOT-u</h3><p>Kartica se koristi u svim Đak Sport, THE SPOT i Đak Premium radnjama.</p></div>
     </div>
   </div>
 </section>
@@ -440,17 +438,17 @@ p{margin:0 0 1em}
       <p class="uvod">Poklon kartica je za one koje znate najbolje, a ipak ne znate šta im treba.</p>
     </div>
     <div class="osobe">
-      <!-- SLIKE 03, 04, 05: fotografije ljudi, uspravne 3:4 -->
+      <!-- SLIKE 03, 04, 05: sa djaksport.com -->
       <article class="osoba pojava">
-        <div class="slika"><span class="ime-slike">03-osoba-trkacica.webp<br>900 × 1200</span><img src="slike/03-osoba-trkacica.webp" alt="" width="900" height="1200" loading="lazy" onerror="this.remove()"></div>
+        <div class="slika"><img src="https://www.djaksport.com/media/wysiwyg/gift-kartice/03-osoba-trkacica.jpg" alt="" width="900" height="1125" loading="lazy" onerror="this.remove()"></div>
         <div class="preko"><span class="cena">npr. 6.000 RSD</span><h3>Za onu koja trči i kad pada sneg</h3><p>Zimske patike, termo majica ili rukavice za jutarnje trčanje.</p></div>
       </article>
       <article class="osoba pojava">
-        <div class="slika"><span class="ime-slike">04-osoba-mali-fudbaler.webp<br>900 × 1200</span><img src="slike/04-osoba-mali-fudbaler.webp" alt="" width="900" height="1200" loading="lazy" onerror="this.remove()"></div>
+        <div class="slika"><img src="https://www.djaksport.com/media/wysiwyg/gift-kartice/04-osoba-mali-fudbaler.jpg" alt="" width="900" height="1125" loading="lazy" onerror="this.remove()"></div>
         <div class="preko"><span class="cena">npr. 4.000 – 8.000 RSD</span><h3>Za malog fudbalera koji raste preko noći</h3><p>Kopačke, štitnici i dres. Sledeći broj bira sam.</p></div>
       </article>
       <article class="osoba pojava">
-        <div class="slika"><span class="ime-slike">05-osoba-tata.webp<br>900 × 1200</span><img src="slike/05-osoba-tata.webp" alt="" width="900" height="1200" loading="lazy" onerror="this.remove()"></div>
+        <div class="slika"><img src="https://www.djaksport.com/media/wysiwyg/gift-kartice/05-osoba-tata.jpg" alt="" width="900" height="1125" loading="lazy" onerror="this.remove()"></div>
         <div class="preko"><span class="cena">npr. 10.000 RSD</span><h3>Za tatu koji kaže da mu ništa ne treba</h3><p>Topla jakna ili udobne patike koje sebi nikad ne bi kupio.</p></div>
       </article>
     </div>
@@ -476,8 +474,8 @@ p{margin:0 0 1em}
 <section class="tamno" id="radnje">
   <div class="okvir">
     <div class="zaglavlje">
-      <div><div class="oznaka-sekcije">Gde kupiti i iskoristiti</div><h2>62 radnje. <em>Jedna</em> kartica.</h2></div>
-      <p class="uvod" style="color:#a9a9a9">Kliknite na grad da vidite radnje. Kartica važi u svakoj od njih, bez obzira gde je kupljena.</p>
+      <div><div class="oznaka-sekcije">Gde kupiti i iskoristiti</div><h2>64 radnje. <em>Jedna</em> kartica.</h2></div>
+      <p class="uvod" style="color:#a9a9a9">Kliknite na grad da vidite radnje. Kartica važi u svakoj Đak Sport i THE SPOT radnji, bez obzira gde je kupljena.</p>
     </div>
     <label class="pretraga">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -497,7 +495,7 @@ p{margin:0 0 1em}
     <div class="pitanja">
       <details><summary>Koliki iznos mogu da uplatim na karticu?</summary><p>Koliko god želite. Kartica nema fiksne vrednosti. Iznos kažete na kasi i on se upisuje na karticu.</p></details>
       <details><summary>Gde mogu da kupim karticu?</summary><p>U svim Đak Sport, THE SPOT i Đak Premium radnjama u Srbiji. Spisak po gradovima je iznad.</p></details>
-      <details><summary>Gde se kartica koristi?</summary><p>U svakoj od naših 62 radnje, bez obzira u kojoj je kupljena.</p></details>
+      <details><summary>Gde se kartica koristi?</summary><p>U svih 64 naše radnje, uključujući THE SPOT i Đak Premium, bez obzira u kojoj je kupljena.</p></details>
       <details><summary>Koliko kartica važi?</summary><p>Kartica važi 12 meseci od dana kupovine.</p></details>
       <details><summary>Da li ceo iznos mora da se potroši odjednom?</summary><p>Ne. Ako je kupovina manja od iznosa na kartici, ostatak ostaje za sledeću kupovinu. Ako je veća, razliku doplaćujete gotovinom ili karticom.</p></details>
       <details><summary>Kako da proverim stanje na kartici?</summary><p>Na kasi u bilo kojoj Đak Sport radnji ili pozivom radnje.</p></details>
@@ -512,7 +510,7 @@ p{margin:0 0 1em}
   <div class="okvir">
     <div class="oznaka-sekcije">Đak Sport poklon kartica</div>
     <h2>Vi pogodite osobu.<br><em>Kartica</em> pogađa sve ostalo.</h2>
-    <p>Iznos po vašoj meri, izbor po njihovoj. U 62 radnje širom Srbije.</p>
+    <p>Iznos po vašoj meri, izbor po njihovoj. U 64 Đak Sport i THE SPOT radnje širom Srbije.</p>
     <div class="dugmad">
       <a class="dugme dugme-crno" href="#radnje">Pronađi radnju <span class="strelica">→</span></a>
       <a class="dugme dugme-obrub" href="#firme">Ponuda za firme</a>
