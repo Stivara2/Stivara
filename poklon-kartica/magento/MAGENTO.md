@@ -64,7 +64,6 @@ Magento ne prikazuje isključene CMS stranice ni adminu (vraća 404). Zato stran
 - [ ] Iznos na kartici se menja kad kucate u polje „Upišite iznos“.
 - [ ] Klik na grad (npr. Niš) otvara radnje ispod tog reda.
 - [ ] Pretraga „spot“ prikazuje Beograd, Novi Sad i Valjevo.
-- [ ] Crveno dugme „Za firme“ na desnoj ivici vodi do sekcije za firme.
 - [ ] Dugme „Otvori mejl za upit“ otvara mejl ka veleprodaja@djaksport.com sa popunjenim šablonom.
 - [ ] Sve isto proverite na telefonu.
 
