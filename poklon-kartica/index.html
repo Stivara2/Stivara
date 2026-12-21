@@ -88,16 +88,7 @@ p{margin:0 0 1em}
 .traka .kurziv{font-family:var(--kurziv);font-style:italic;font-weight:500;text-transform:none;letter-spacing:0}
 @keyframes klizi{to{transform:translateX(-50%)}}
 
-/* ===== JEDNA KARTICA, HILJADE IZBORA ===== */
 .bez{background:var(--bez)}
-.ideje{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.ideja{background:#fff;padding:18px 18px 22px;display:flex;flex-direction:column}
-.ideja .slika{aspect-ratio:1.586;border-radius:8px;margin-bottom:18px;box-shadow:0 14px 24px -14px rgba(0,0,0,.4)}
-.ideja .na-kartici{position:absolute;z-index:2;right:12px;bottom:10px;font-family:var(--naslov);font-weight:800;color:#fff;font-size:1.05rem;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.ideja small{font-family:var(--naslov);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--crvena);font-size:.78rem}
-.ideja h3{margin:6px 0 8px}
-.ideja p{color:var(--siva);font-size:.95rem;flex:1}
-.ideja .dugme{justify-content:center;font-size:.95rem;padding:13px 18px}
 
 /* ===== TAČNO KOLIKO ŽELITE ===== */
 .iznos-mreza{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
@@ -189,36 +180,38 @@ p{margin:0 0 1em}
 .korak h3{margin:10px 0 8px}
 .korak p{color:var(--siva);font-size:.95rem;margin:0}
 
-/* ===== RADNJE ===== */
+/* ===== RADNJE: gradovi u mreži, radnje se otvaraju ispod reda ===== */
 .pretraga{display:flex;align-items:center;gap:10px;border:1.5px solid #3a3a3a;padding:4px 14px;background:#191919;max-width:420px;margin-bottom:24px}
 .pretraga:focus-within{border-color:#fff}
 .pretraga svg{flex:none;color:#888}
 .pretraga input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;padding:10px 0}
-.harmonika{border-top:1px solid #2e2e2e}
-.grad{border-bottom:1px solid #2e2e2e}
-.grad>button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 4px;cursor:pointer;font-family:var(--naslov);font-weight:800;font-size:1.45rem;text-transform:uppercase;letter-spacing:.01em;transition:color .2s}
-.grad>button:hover{color:#ffb3b7}
-.grad>button:focus-visible{outline:2px solid var(--crvena);outline-offset:2px}
-.grad>button .broj{font-family:var(--tekst);font-size:.85rem;font-weight:500;text-transform:none;color:#8a8a8a;margin-left:12px;letter-spacing:0}
-.grad>button .plus{flex:none;width:32px;height:32px;border:1.5px solid #555;position:relative;transition:background-color .2s,border-color .2s}
-.grad>button .plus::before,.grad>button .plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:#fff;transform:translate(-50%,-50%)}
-.grad>button .plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s}
-.grad>button[aria-expanded="true"]{color:#fff}
-.grad>button[aria-expanded="true"] .plus{background:var(--crvena);border-color:var(--crvena)}
-.grad>button[aria-expanded="true"] .plus::after{transform:translate(-50%,-50%) rotate(0)}
-.grad .sadrzaj{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
-.grad .sadrzaj>div{overflow:hidden}
-.grad.otvoren .sadrzaj{grid-template-rows:1fr}
-.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));border-left:1px solid #2e2e2e;border-top:1px solid #2e2e2e;margin-bottom:24px}
-.radnja{padding:18px 20px;border-right:1px solid #2e2e2e;border-bottom:1px solid #2e2e2e}
-.radnja .deo{font-family:var(--naslov);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--crvena)}
-.radnja .adresa{font-family:var(--naslov);font-weight:700;font-size:1.12rem;text-transform:uppercase;line-height:1.15;margin:4px 0 8px}
+.gradovi{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.grad-dugme{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border:1px solid #2e2e2e;background:#171717;cursor:pointer;font-family:var(--naslov);font-weight:800;font-size:1.1rem;text-transform:uppercase;letter-spacing:.01em;line-height:1.1;transition:background-color .2s,border-color .2s,color .2s}
+.grad-dugme:hover{border-color:#555;background:#1f1f1f}
+.grad-dugme:focus-visible{outline:2px solid var(--crvena);outline-offset:2px}
+.grad-dugme .broj{flex:none;font-family:var(--tekst);font-weight:600;font-size:.78rem;color:#8a8a8a;min-width:22px;height:22px;border-radius:11px;background:#262626;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.grad-dugme[aria-expanded="true"]{background:var(--crvena);border-color:var(--crvena);color:#fff}
+.grad-dugme[aria-expanded="true"] .broj{background:rgba(0,0,0,.25);color:#fff}
+.grad-dugme[hidden]{display:none}
+.panel{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.panel>div{overflow:hidden}
+.panel.otvoren{grid-template-rows:1fr}
+.panel-unutra{border:1px solid var(--crvena);border-top:3px solid var(--crvena);background:#161616;padding:18px 18px 6px;margin:2px 0 8px}
+.panel-naslov{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.panel-naslov h3{margin:0;font-size:1.5rem}
+.panel-zatvori{all:unset;cursor:pointer;color:#a9a9a9;font-size:.85rem;padding:4px 6px}
+.panel-zatvori:hover{color:#fff}
+.panel-zatvori:focus-visible{outline:2px solid var(--crvena)}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 24px}
+.radnja{padding:12px 0 14px;border-top:1px solid #2a2a2a}
+.radnja .deo{font-family:var(--naslov);font-weight:700;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--crvena)}
+.radnja .adresa{font-family:var(--naslov);font-weight:700;font-size:1.08rem;text-transform:uppercase;line-height:1.15;margin:3px 0 6px}
 .radnja .veze{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.88rem;color:#a9a9a9}
 .radnja .veze a{text-decoration:none;color:#a9a9a9}
 .radnja .veze a:hover{color:#fff}
-.bedz{display:inline-block;font-family:var(--naslov);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--crvena);color:#fff;padding:2px 7px;margin-left:6px;vertical-align:3px}
+.bedz{display:inline-block;font-family:var(--naslov);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--crvena);color:#fff;padding:2px 7px;margin-left:6px;vertical-align:1px}
 .prazno{padding:28px 4px;color:#8a8a8a;display:none}
-
+@media (max-width:560px){.gradovi{grid-template-columns:1fr 1fr;gap:6px}.grad-dugme{font-size:1rem;padding:11px 12px}.panel-unutra{padding:14px 14px 4px}}
 /* ===== PITANJA ===== */
 .pitanja{max-width:760px}
 .pitanja details{border-bottom:1px solid var(--linija)}
@@ -248,7 +241,7 @@ p{margin:0 0 1em}
   html{scroll-behavior:auto}
   .pojava{opacity:1;transform:none;transition:none}
   .traka-sadrzaj,.kartica .vrednost .kursor{animation:none}
-  .grad .sadrzaj{transition:none}
+  .panel{transition:none}
 }
 
 /* ===== Tablet i telefon ===== */
@@ -257,7 +250,7 @@ p{margin:0 0 1em}
   .hero{padding:56px 0}
   .hero-mreza,.iznos-mreza,.firme-mreza,.firme-detalji,.zaglavlje{grid-template-columns:1fr;gap:36px}
   .zaglavlje{margin-bottom:32px}
-  .ideje,.osobe{grid-template-columns:1fr}
+  .osobe{grid-template-columns:1fr}
   .osoba{aspect-ratio:4/3}
   .razlozi{grid-template-columns:1fr 1fr}
   .koraci{grid-template-columns:1fr;gap:28px}
@@ -297,7 +290,6 @@ p{margin:0 0 1em}
       <a class="hero-firme" href="#firme">Kupujete za firmu? Posebna ponuda za pravna lica →</a>
       <div class="cinjenice">
         <div><b>Iznos po želji</b><span>vi određujete vrednost</span></div>
-        <!-- TODO: upisati pravi rok važenja -->
         <div><b>12 meseci</b><span>važenje kartice</span></div>
         <div><b>62 radnje</b><span>u 36 gradova Srbije</span></div>
       </div>
@@ -323,41 +315,7 @@ p{margin:0 0 1em}
 
 <main>
 
-<!-- ================= 3. JEDNA KARTICA, HILJADE IZBORA ================= -->
-<section class="bez">
-  <div class="okvir">
-    <div class="zaglavlje">
-      <div><div class="oznaka-sekcije">Za svaki povod</div><h2>Jedna kartica. <em>Hiljade</em> izbora.</h2></div>
-      <p class="uvod">Od patika za trening do zimske jakne za planinu. Kartica važi u svim Đak Sport, THE SPOT i Đak Premium radnjama, na sve brendove i proizvode.</p>
-    </div>
-    <div class="ideje">
-      <article class="ideja pojava">
-        <!-- SLIKA 02: ista slika kartice koristi se u sva tri polja -->
-        <div class="slika"><span class="ime-slike">02-kartica.webp</span><img src="slike/02-kartica.webp" alt="Đak Sport poklon kartica" width="900" height="567" loading="lazy" onerror="this.remove()"><span class="na-kartici">npr. 3.000 RSD</span></div>
-        <small>Za rođendan i sitnu pažnju</small>
-        <h3>Mali znak, pravi pogodak</h3>
-        <p>Čarape, kapa, rukavice ili flašica za trening. Sitnica koju će zaista koristiti.</p>
-        <a class="dugme dugme-crno" href="#iznos" data-iznos="3000">Izaberi iznos <span class="strelica">→</span></a>
-      </article>
-      <article class="ideja pojava">
-        <div class="slika"><span class="ime-slike">02-kartica.webp</span><img src="slike/02-kartica.webp" alt="" width="900" height="567" loading="lazy" onerror="this.remove()"><span class="na-kartici">npr. 8.000 RSD</span></div>
-        <small>Za ono što mu treba</small>
-        <h3>Za nešto što mu zaista treba</h3>
-        <p>Nove patike za trčanje, trenerka ili kopačke za novu sezonu.</p>
-        <a class="dugme dugme-crno" href="#iznos" data-iznos="8000">Izaberi iznos <span class="strelica">→</span></a>
-      </article>
-      <article class="ideja pojava">
-        <div class="slika"><span class="ime-slike">02-kartica.webp</span><img src="slike/02-kartica.webp" alt="" width="900" height="567" loading="lazy" onerror="this.remove()"><span class="na-kartici">npr. 15.000 RSD</span></div>
-        <small>Za veliki poklon</small>
-        <h3>Ono što sebi ne bi kupio</h3>
-        <p>Zimska jakna, ski oprema ili premium patike koje dugo gleda u izlogu.</p>
-        <a class="dugme dugme-crno" href="#iznos" data-iznos="15000">Izaberi iznos <span class="strelica">→</span></a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 4. TAČNO KOLIKO ŽELITE (slobodan iznos) ================= -->
+<!-- ================= 3. TAČNO KOLIKO ŽELITE (slobodan iznos) ================= -->
 <section id="iznos">
   <div class="okvir iznos-mreza">
     <div class="kartica-3d pojava">
@@ -394,7 +352,7 @@ p{margin:0 0 1em}
   </div>
 </section>
 
-<!-- ================= 5. ZA FIRME (posebno istaknuto) ================= -->
+<!-- ================= 4. ZA FIRME (posebno istaknuto) ================= -->
 <div class="firme-omot" id="firme">
   <div class="okvir">
     <section class="firme tamno" style="padding-top:64px;padding-bottom:64px" aria-labelledby="firme-naslov">
@@ -411,16 +369,14 @@ p{margin:0 0 1em}
           </div>
           <div class="dugmad">
             <a class="dugme dugme-crveno" href="#upit">Pošaljite upit za firmu <span class="strelica">→</span></a>
-            <!-- TODO: pravi broj telefona za firme -->
-            <a class="dugme dugme-obrub" href="tel:+3810000000000">0xx xxx xxxx</a>
+            <a class="dugme dugme-obrub" href="mailto:veleprodaja@djaksport.com">veleprodaja@djaksport.com</a>
           </div>
-          <!-- TODO: pravi e-mail i radno vreme -->
-          <p class="firme-kontakt">Ili pišite na <a href="mailto:firme@djaksport.rs">firme@djaksport.rs</a> · radnim danima 08–16h</p>
+          <p class="firme-kontakt">Pišite nam direktno na <a href="mailto:veleprodaja@djaksport.com">veleprodaja@djaksport.com</a>. Javljamo se sa ponudom.</p>
         </div>
-        <!-- SLIKA 03: lepeza / gomila kartica, bez pozadine (PNG ili animacija). Vidi SLIKE.md -->
+        <!-- SLIKA 02: lepeza / gomila kartica, bez pozadine (PNG ili animacija). Vidi SLIKE.md -->
         <div class="slika firme-slika pojava">
-          <span class="ime-slike">03-firme-kartice.png<br>1000 × 1000, providna pozadina<br>(ili 03-firme.mp4 / .webm)</span>
-          <img src="slike/03-firme-kartice.png" alt="Više Đak Sport poklon kartica za firme" width="1000" height="1000" loading="lazy" onerror="this.remove()">
+          <span class="ime-slike">02-firme-kartice.png<br>1000 × 1000, providna pozadina<br>(ili 02-firme.mp4 / .webm)</span>
+          <img src="slike/02-firme-kartice.png" alt="Više Đak Sport poklon kartica za firme" width="1000" height="1000" loading="lazy" onerror="this.remove()">
           <span class="bedz-tim">Za ceo tim</span>
         </div>
       </div>
@@ -466,7 +422,7 @@ p{margin:0 0 1em}
   </div>
 </div>
 
-<!-- ================= 6. NAJBOLJI POKLON ================= -->
+<!-- ================= 5. NAJBOLJI POKLON ================= -->
 <section class="tamno">
   <div class="okvir">
     <div class="oznaka-sekcije">Zašto kartica</div>
@@ -480,7 +436,7 @@ p{margin:0 0 1em}
   </div>
 </section>
 
-<!-- ================= 7. ZA SVAKOGA NA SPISKU ================= -->
+<!-- ================= 6. ZA SVAKOGA NA SPISKU ================= -->
 <section class="bez">
   <div class="okvir">
     <div class="zaglavlje">
@@ -488,24 +444,24 @@ p{margin:0 0 1em}
       <p class="uvod">Poklon kartica je za one koje znate najbolje, a ipak ne znate šta im treba.</p>
     </div>
     <div class="osobe">
-      <!-- SLIKE 04, 05, 06: fotografije ljudi, uspravne 3:4 -->
+      <!-- SLIKE 03, 04, 05: fotografije ljudi, uspravne 3:4 -->
       <article class="osoba pojava">
-        <div class="slika"><span class="ime-slike">04-osoba-trkacica.webp<br>900 × 1200</span><img src="slike/04-osoba-trkacica.webp" alt="" width="900" height="1200" loading="lazy" onerror="this.remove()"></div>
+        <div class="slika"><span class="ime-slike">03-osoba-trkacica.webp<br>900 × 1200</span><img src="slike/03-osoba-trkacica.webp" alt="" width="900" height="1200" loading="lazy" onerror="this.remove()"></div>
         <div class="preko"><span class="cena">npr. 6.000 RSD</span><h3>Za onu koja trči i kad pada sneg</h3><p>Zimske patike, termo majica ili rukavice za jutarnje trčanje.</p></div>
       </article>
       <article class="osoba pojava">
-        <div class="slika"><span class="ime-slike">05-osoba-mali-fudbaler.webp<br>900 × 1200</span><img src="slike/05-osoba-mali-fudbaler.webp" alt="" width="900" height="1200" loading="lazy" onerror="this.remove()"></div>
+        <div class="slika"><span class="ime-slike">04-osoba-mali-fudbaler.webp<br>900 × 1200</span><img src="slike/04-osoba-mali-fudbaler.webp" alt="" width="900" height="1200" loading="lazy" onerror="this.remove()"></div>
         <div class="preko"><span class="cena">npr. 4.000 – 8.000 RSD</span><h3>Za malog fudbalera koji raste preko noći</h3><p>Kopačke, štitnici i dres. Sledeći broj bira sam.</p></div>
       </article>
       <article class="osoba pojava">
-        <div class="slika"><span class="ime-slike">06-osoba-tata.webp<br>900 × 1200</span><img src="slike/06-osoba-tata.webp" alt="" width="900" height="1200" loading="lazy" onerror="this.remove()"></div>
+        <div class="slika"><span class="ime-slike">05-osoba-tata.webp<br>900 × 1200</span><img src="slike/05-osoba-tata.webp" alt="" width="900" height="1200" loading="lazy" onerror="this.remove()"></div>
         <div class="preko"><span class="cena">npr. 10.000 RSD</span><h3>Za tatu koji kaže da mu ništa ne treba</h3><p>Topla jakna ili udobne patike koje sebi nikad ne bi kupio.</p></div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ================= 8. TRI KORAKA ================= -->
+<!-- ================= 7. TRI KORAKA ================= -->
 <section class="bez-2">
   <div class="okvir">
     <div class="zaglavlje">
@@ -520,7 +476,7 @@ p{margin:0 0 1em}
   </div>
 </section>
 
-<!-- ================= 9. RADNJE (harmonika po gradovima) ================= -->
+<!-- ================= 8. RADNJE (gradovi u mreži, klik otvara radnje ispod) ================= -->
 <section class="tamno" id="radnje">
   <div class="okvir">
     <div class="zaglavlje">
@@ -531,12 +487,12 @@ p{margin:0 0 1em}
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="pretragaGrada" type="search" placeholder="Pretraži grad, TC ili adresu" aria-label="Pretraži grad, tržni centar ili adresu">
     </label>
-    <div class="harmonika" id="harmonika"></div>
+    <div class="gradovi" id="gradovi"></div>
     <p class="prazno" id="prazno">Nema radnje za taj pojam. Probajte naziv grada, na primer „Niš“.</p>
   </div>
 </section>
 
-<!-- ================= 10. ČESTA PITANJA ================= -->
+<!-- ================= 9. ČESTA PITANJA ================= -->
 <!-- TODO: proveriti odgovore sa prodajom/pravnom službom pre objave -->
 <section class="bez">
   <div class="okvir">
@@ -546,7 +502,7 @@ p{margin:0 0 1em}
       <details><summary>Koliki iznos mogu da uplatim na karticu?</summary><p>Koliko god želite. Kartica nema fiksne vrednosti. Iznos kažete na kasi i on se upisuje na karticu.</p></details>
       <details><summary>Gde mogu da kupim karticu?</summary><p>U svim Đak Sport, THE SPOT i Đak Premium radnjama u Srbiji. Spisak po gradovima je iznad.</p></details>
       <details><summary>Gde se kartica koristi?</summary><p>U svakoj od naših 62 radnje, bez obzira u kojoj je kupljena.</p></details>
-      <details><summary>Koliko kartica važi?</summary><p>Kartica važi [UPISATI ROK] od dana kupovine.</p></details>
+      <details><summary>Koliko kartica važi?</summary><p>Kartica važi 12 meseci od dana kupovine.</p></details>
       <details><summary>Da li ceo iznos mora da se potroši odjednom?</summary><p>Ne. Ako je kupovina manja od iznosa na kartici, ostatak ostaje za sledeću kupovinu. Ako je veća, razliku doplaćujete gotovinom ili karticom.</p></details>
       <details><summary>Kako da proverim stanje na kartici?</summary><p>Na kasi u bilo kojoj Đak Sport radnji ili pozivom radnje.</p></details>
       <details><summary>Da li karticu mogu da zamenim za novac?</summary><p>Ne. Kartica služi samo za kupovinu u Đak Sport radnjama.</p></details>
@@ -555,7 +511,7 @@ p{margin:0 0 1em}
   </div>
 </section>
 
-<!-- ================= 11. ZAVRŠNI POZIV ================= -->
+<!-- ================= 10. ZAVRŠNI POZIV ================= -->
 <section class="zavrsni">
   <div class="okvir">
     <div class="oznaka-sekcije">Đak Sport poklon kartica</div>
@@ -592,55 +548,78 @@ const RADNJE = [{"grad": "Beograd", "radnje": [{"n": "005", "d": "Zemun", "a": "
     polje.value = n ? fmt(n) : '';
     postavi(n, false);
   });
-  document.querySelectorAll('.ideja [data-iznos]').forEach(a => a.addEventListener('click', () => postavi(+a.dataset.iznos, true)));
 
-  /* ---------- harmonika gradova ---------- */
+  /* ---------- gradovi u mreži ---------- */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const tel = t => '+381' + t.replace(/\D/g,'').replace(/^0/,'');
   const mapa = (grad, r) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Đak Sport ' + r.a + ', ' + (r.d || grad));
   const reci = n => n === 1 ? 'radnja' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'radnje' : 'radnji';
+  const trazi = (g, r) => (g.grad + ' ' + (r.d || '') + ' ' + r.a + ' ' + (r.tag || '')).toLowerCase();
 
   const gradovi = RADNJE.slice().sort((a,b) => a.grad === 'Beograd' ? -1 : b.grad === 'Beograd' ? 1 : a.grad.localeCompare(b.grad,'sr-Latn'));
-  const kont = document.getElementById('harmonika');
-  kont.innerHTML = gradovi.map((g,i) => {
-    const id = 'grad-' + i;
-    const lista = g.radnje.slice().sort((a,b) => (a.d||'').localeCompare(b.d||'','sr-Latn')).map(r => `
-      <div class="radnja" data-trazi="${esc((g.grad+' '+(r.d||'')+' '+r.a+' '+(r.tag||'')).toLowerCase())}">
-        <div class="deo">${esc(r.d || g.grad)}${r.tag ? `<span class="bedz">${esc(r.tag)}</span>` : ''}</div>
-        <div class="adresa">${esc(r.a)}</div>
-        <div class="veze"><a href="tel:${tel(r.t)}">${esc(r.t)}</a><a href="${mapa(g.grad,r)}" target="_blank" rel="noopener">Mapa ↗</a></div>
-      </div>`).join('');
-    return `<div class="grad">
-      <button type="button" aria-expanded="false" aria-controls="${id}">
-        <span>${esc(g.grad)}<span class="broj">${g.radnje.length} ${reci(g.radnje.length)}</span></span><span class="plus" aria-hidden="true"></span>
-      </button>
-      <div class="sadrzaj" id="${id}" role="region"><div><div class="lista">${lista}</div></div></div>
-    </div>`;
-  }).join('');
+  const mreza = document.getElementById('gradovi');
+  mreza.innerHTML = gradovi.map((g,i) =>
+    `<button type="button" class="grad-dugme" data-i="${i}" aria-expanded="false" aria-controls="panel">${esc(g.grad)}<span class="broj" aria-label="${g.radnje.length} ${reci(g.radnje.length)}">${g.radnje.length}</span></button>`
+  ).join('') + '<div class="panel" id="panel" role="region" aria-live="polite"><div><div class="panel-unutra"></div></div></div>';
 
-  const otvori = (el, da) => { el.classList.toggle('otvoren', da); el.querySelector('button').setAttribute('aria-expanded', String(da)); };
-  kont.addEventListener('click', e => {
-    const b = e.target.closest('.grad > button'); if (!b) return;
-    otvori(b.parentElement, !b.parentElement.classList.contains('otvoren'));
+  const panel = document.getElementById('panel');
+  const unutra = panel.querySelector('.panel-unutra');
+  const dugmici = [...mreza.querySelectorAll('.grad-dugme')];
+  let aktivno = null, upit = '';
+
+  function popuni(g){
+    const radnje = g.radnje.filter(r => !upit || trazi(g,r).includes(upit))
+      .sort((a,b) => (a.d||'').localeCompare(b.d||'','sr-Latn'));
+    unutra.innerHTML = `<div class="panel-naslov"><h3>${esc(g.grad)}</h3><button type="button" class="panel-zatvori">Zatvori ✕</button></div>
+      <div class="lista">${radnje.map(r => `
+        <div class="radnja">
+          ${r.d || r.tag ? `<div class="deo">${esc(r.d || '')}${r.tag ? `<span class="bedz"${r.d ? '' : ' style="margin-left:0"'}>${esc(r.tag)}</span>` : ''}</div>` : ''}
+          <div class="adresa">${esc(r.a)}</div>
+          <div class="veze"><a href="tel:${tel(r.t)}">${esc(r.t)}</a><a href="${mapa(g.grad,r)}" target="_blank" rel="noopener">Mapa ↗</a></div>
+        </div>`).join('')}</div>`;
+  }
+  /* panel ide odmah iza poslednjeg grada u istom redu kao kliknuti grad */
+  function smesti(){
+    if (!aktivno) return;
+    const vidljivi = dugmici.filter(d => !d.hidden);
+    const top = aktivno.offsetTop;
+    let poslednji = aktivno;
+    for (const d of vidljivi.slice(vidljivi.indexOf(aktivno))) { if (d.offsetTop === top) poslednji = d; else break; }
+    if (poslednji.nextElementSibling !== panel) poslednji.after(panel);
+  }
+  function zatvori(){
+    if (aktivno) aktivno.setAttribute('aria-expanded','false');
+    aktivno = null; panel.classList.remove('otvoren');
+  }
+  function otvori(d){
+    if (aktivno) aktivno.setAttribute('aria-expanded','false');
+    aktivno = d; d.setAttribute('aria-expanded','true');
+    popuni(gradovi[d.dataset.i]);
+    panel.classList.remove('otvoren'); smesti();
+    requestAnimationFrame(() => panel.classList.add('otvoren'));
+  }
+  mreza.addEventListener('click', e => {
+    if (e.target.closest('.panel-zatvori')) { const d = aktivno; zatvori(); d && d.focus(); return; }
+    const d = e.target.closest('.grad-dugme'); if (!d) return;
+    d === aktivno ? zatvori() : otvori(d);
   });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(smesti, 120); });
 
-  /* ---------- pretraga radnji ---------- */
+  /* ---------- pretraga: grad, deo grada, TC ili adresa ---------- */
   const pretraga = document.getElementById('pretragaGrada');
   const prazno = document.getElementById('prazno');
   pretraga.addEventListener('input', () => {
-    const q = pretraga.value.trim().toLowerCase();
-    let ima = 0;
-    kont.querySelectorAll('.grad').forEach(g => {
-      let pogodaka = 0;
-      g.querySelectorAll('.radnja').forEach(r => {
-        const da = !q || r.dataset.trazi.includes(q);
-        r.style.display = da ? '' : 'none'; if (da) pogodaka++;
-      });
-      g.style.display = pogodaka ? '' : 'none';
-      if (pogodaka) ima++;
-      otvori(g, !!q && pogodaka > 0);
+    upit = pretraga.value.trim().toLowerCase();
+    const pogodjeni = [];
+    dugmici.forEach(d => {
+      const g = gradovi[d.dataset.i];
+      const ima = !upit || g.radnje.some(r => trazi(g,r).includes(upit));
+      d.hidden = !ima; if (ima) pogodjeni.push(d);
     });
-    prazno.style.display = ima ? 'none' : 'block';
+    prazno.style.display = pogodjeni.length ? 'none' : 'block';
+    if (upit && pogodjeni.length === 1) otvori(pogodjeni[0]);
+    else if (aktivno && aktivno.hidden) zatvori();
+    else if (aktivno) { popuni(gradovi[aktivno.dataset.i]); smesti(); }
   });
 
   /* ---------- forma za firme ---------- */
