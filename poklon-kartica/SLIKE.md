@@ -56,7 +56,7 @@ Još je moj predlog i treba ga potvrditi ili izmeniti:
 
 ## Spisak radnji
 
-Podaci su iz `raspodela_radnji_.xlsx` i upisani su u `index.html`, u promenljivu `RADNJE` na dnu fajla. U tabeli su 62 radnje u 36 gradova, a na stranici piše 64 (po vašem podatku). **Dve radnje fale u tabeli**: pošaljite ih i dodaću ih u spisak.
+Podaci su iz `raspodela_radnji_.xlsx` i upisani su u `index.html`, u promenljivu `RADNJE` na dnu fajla. Ukupno 62 radnje u 36 gradova.
 
 - Gradovi su prikazani u mreži, jedan pored drugog. Klik na grad otvara njegove radnje odmah ispod tog reda; pretraga radi po gradu, TC-u i adresi.
 - Pod **Beograd** su grupisani i Zemun, Novi Beograd, Surčin, Lazarevac, Obrenovac, Leštane i Mladenovac (sa nazivom dela grada iznad adrese).
